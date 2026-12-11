@@ -18,11 +18,12 @@ dovecot_packages: "{{ _dovecot_packages[ansible_facts['os_family']] | default(_d
 dovecot_service: dovecot
 
 # Dovecot 2.4 replaced `mail_location` by `mail_driver`, `mail_path` and
-# `mail_inbox_path`.
+# `mail_inbox_path`. Debian 13 and Ubuntu 26.04 ship Dovecot 2.4.
 _dovecot_mail_location_style:
   default: legacy
   Alpine: split
   Debian-13: split
+  Ubuntu-26: split
   Fedora: split
 
 dovecot_mail_location_style: "{{ _dovecot_mail_location_style[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_dovecot_mail_location_style[ansible_facts['distribution']] | default(_dovecot_mail_location_style['default'])) }}"

@@ -47,7 +47,7 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 # Set the location for the mailbox.
 dovecot_mailbox_location: "mbox:~/mail:INBOX=/var/spool/mail/%u"
 
-# Dovecot 2.4 (Debian 13) does not know `mail_location`, it uses these three
+# Dovecot 2.4 (Debian 13, Ubuntu 26.04) does not know `mail_location`, it uses these three
 # settings instead. `dovecot_mailbox_location` is ignored there.
 # The type of mailbox storage.
 dovecot_mail_driver: mbox
