@@ -25,6 +25,8 @@ _dovecot_mail_location_style:
   Debian-13: split
   Ubuntu-26: split
   Fedora: split
+  openSUSE Leap-16: split
+  openSUSE Tumbleweed: split
 
 dovecot_mail_location_style: "{{ _dovecot_mail_location_style[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_dovecot_mail_location_style[ansible_facts['distribution']] | default(_dovecot_mail_location_style['default'])) }}"
 
