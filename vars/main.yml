@@ -22,6 +22,7 @@ dovecot_service: dovecot
 _dovecot_mail_location_style:
   default: legacy
   Alpine: split
+  Archlinux: split
   Debian-13: split
   Ubuntu-26: split
   Fedora: split
@@ -34,5 +35,6 @@ dovecot_mail_location_style: "{{ _dovecot_mail_location_style[ansible_facts['dis
 _dovecot_create_main_configuration:
   default: false
   Alpine: true
+  Archlinux: true
 
 dovecot_create_main_configuration: "{{ _dovecot_create_main_configuration[ansible_facts['os_family']] | default(_dovecot_create_main_configuration['default']) }}"

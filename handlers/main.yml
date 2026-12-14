@@ -66,3 +66,4 @@
     label: "{{ item.dest }}"
   when:
     - ansible_facts['distribution'] == "Archlinux"
+    - dovecot_mail_location_style == "legacy"
