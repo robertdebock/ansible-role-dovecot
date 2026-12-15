@@ -38,3 +38,10 @@ _dovecot_create_main_configuration:
   Archlinux: true
 
 dovecot_create_main_configuration: "{{ _dovecot_create_main_configuration[ansible_facts['os_family']] | default(_dovecot_create_main_configuration['default']) }}"
+
+# Arch Linux ships a dovecot.conf that expects certificates this role does not create, so it is replaced.
+_dovecot_overwrite_main_configuration:
+  default: false
+  Archlinux: true
+
+dovecot_overwrite_main_configuration: "{{ _dovecot_overwrite_main_configuration[ansible_facts['os_family']] | default(_dovecot_overwrite_main_configuration['default']) }}"

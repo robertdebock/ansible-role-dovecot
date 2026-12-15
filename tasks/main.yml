@@ -42,7 +42,7 @@
     owner: root
     group: root
     mode: "0644"
-    force: false
+    force: "{{ dovecot_overwrite_main_configuration }}"
   when:
     - dovecot_create_main_configuration | bool
 
